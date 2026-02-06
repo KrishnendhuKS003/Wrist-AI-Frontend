@@ -1,0 +1,150 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wrist Radiograph Analysis</title>
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> -->
+    <!-- <link rel="stylesheet" href="style.css"> --> -->
+
+<!-- </head>
+<body>
+
+<div class="card">
+    <h1>Wrist Radiograph Analysis</h1>
+    <p class="subtitle">Upload a wrist X-ray to predict SMI stage and gender</p>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <label class="upload-box">
+            <input type="file" name="image" accept="image/*" required onchange="previewImage(event)">
+            <span>Select image</span>
+        </label> -->
+
+        <!-- Image preview -->
+        <!-- <img 
+             id="preview"
+             class="image-preview {% if not image_path %}hidden{% endif %}"
+             src="{% if image_path %}{{ image_path }}{% endif %}"> 
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if smi %}
+    <div class="result-box" id="resultBox" >
+        <div>
+            <span class="label">SMI Stage:</span>
+            <span class="value">{{ smi }}</span>
+        </div>
+        <div>
+            <span class="label">Gender:</span>
+            <span class="value">{{ gender }}</span>
+        </div>
+    </div>
+    {% endif %}
+</div> -->
+<!-- 
+<script>
+const API_URL =https://wrist-ai-backend.onrender.com
+function previewImage(event) {
+    const img = document.getElementById("preview");
+    const file = event.target.files[0];
+
+    if (file) {
+        img.src = URL.createObjectURL(file);
+        img.classList.remove("hidden");
+    }
+
+    // 🔹 Hide previous prediction ONLY (keep image visible)
+    const resultBox = document.getElementById("resultBox");
+    if (resultBox) {
+        resultBox.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wrist Radiograph Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <h1>Wrist Radiograph Analysis</h1>
+  <p class="subtitle">Upload a wrist X-ray to predict SMI stage and gender</p>
+
+  <label class="upload-box">
+    <input type="file" id="imageInput" accept="image/*">
+    <span>Select image</span>
+  </label>
+
+  <!-- Image preview -->
+  <img id="preview" class="image-preview hidden">
+
+  <button id="predictBtn">Predict</button>
+
+  <!-- Result -->
+  <div id="resultBox" class="result hidden"></div>
+</div>
+
+<script>
+const API_URL = "https://wrist-ai-backend.onrender.com"
+
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const resultBox = document.getElementById("resultBox");
+const predictBtn = document.getElementById("predictBtn");
+
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+  if (file) {
+    preview.src = URL.createObjectURL(file);
+    preview.classList.remove("hidden");
+
+    resultBox.classList.add("hidden");
+    resultBox.innerHTML = "";
+  }
+});
+
+predictBtn.addEventListener("click", async () => {
+  if (!imageInput.files.length) {
+    alert("Please select an image first");
+    return;
+  }
+
+  predictBtn.disabled = true;
+  predictBtn.innerText = "Predicting...";
+
+  const formData = new FormData();
+  formData.append("image", imageInput.files[0]);
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    resultBox.innerHTML = `
+      <p><b>SMI Stage:</b> ${data.smi}</p>
+      <p><b>Gender:</b> ${data.gender}</p>
+    `;
+    resultBox.classList.remove("hidden");
+
+  } catch (err) {
+    alert("Prediction failed. Check backend.");
+  }
+
+  predictBtn.disabled = false;
+  predictBtn.innerText = "Predict";
+});
+</script>
+
+</body>
+</html>
