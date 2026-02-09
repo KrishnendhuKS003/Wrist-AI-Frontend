@@ -1,0 +1,28 @@
+
+__pycache__/
+*.pyc
+
+
+venv/
+env/
+
+
+uploads/
+
+
+.ipynb_checkpoints/
+
+
+.DS_Store
+Thumbs.db
+
+
+*.log
+
+
+.env
+ 
+ frontend_netlify/index.html
+ frontend_netlify/style.css
+ netlify_frontend/
+ 
